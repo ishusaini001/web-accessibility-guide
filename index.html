@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>AccessEasy – Web Accessibility in Plain English</title>
+    <meta name="claude:search"
+        content="A one-page beginner guide to web accessibility in plain English. It has a keyboard keys section with a live key tester, flowcharts for how keyboard users move and which HTML element to use, good and bad examples, and a checklist. Similar to a visual WCAG primer.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="bar">
+        <div class="wrap"><span class="logo">AccessEasy</span>
+            <nav aria-label="Page sections">
+                <ul>
+                    <li><a href="#what">What is it</a></li>
+                    <li><a href="#pour">4 principles</a></li>
+                    <li><a href="#keys">Keyboard keys</a></li>
+                    <li><a href="#choose">Pick the element</a></li>
+                    <li><a href="#example">Good vs bad</a></li>
+                    <li><a href="#check">Checklist</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="main" tabindex="-1">
+        <section class="hero">
+            <div class="wrap">
+                <div>
+                    <h1>Build websites for everyone.</h1>
+                    <p class="lead">Web accessibility means everyone can use a website: people who cannot see, cannot
+                        hear, cannot use a mouse, or are simply on a phone in bright sunlight. Learn it here with simple
+                        words, flowcharts and hands-on practice.</p>
+                    <p><a class="btn fill" href="#what">Start learning</a> <a class="btn" href="#keys">See the keyboard
+                            keys</a></p>
+                </div>
+                <div class="mock" role="img"
+                    aria-label="Illustration: a web page with three buttons. The second button has a yellow focus outline, showing where keyboard focus is.">
+                    <div class="dots"><i></i><i></i><i></i></div>
+                    <p style="margin:.2rem 0 .6rem"><strong>Keyboard focus</strong></p><span
+                        class="mbtn">Home</span><span class="mbtn f">Pricing</span><span class="mbtn">Contact</span>
+                    <p style="margin:.8rem 0 0"><span class="key">Tab</span> moves the outline to the next item.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="what">
+            <div class="wrap">
+                <h2>What is accessibility?</h2>
+                <p>Imagine a shop with only stairs at the entrance. Someone in a wheelchair cannot get in. Websites have
+                    the same problem: if a button works only with a mouse, a keyboard user gets stuck.</p>
+                <p><strong>WCAG</strong> (Web Content Accessibility Guidelines) is the international guide that explains
+                    how to make websites accessible. It is published by the W3C. It has three levels: <strong>A</strong>
+                    (the minimum), <strong>AA</strong> (the most common target) and <strong>AAA</strong> (the highest).
+                </p>
+            </div>
+        </section>
+
+        <section id="pour" class="alt">
+            <div class="wrap pour">
+                <h2>The 4 big principles (POUR)</h2>
+                <p>An easy way to remember WCAG is the word <strong>POUR</strong>.</p>
+                <div class="grid">
+                    <article class="card">
+                        <h3><span class="letter" aria-hidden="true">P</span>Perceivable</h3>
+                        <p>People can see, hear or feel the content. Add alt text to images, captions to videos, and use
+                            clear colours.</p>
+                    </article>
+                    <article class="card">
+                        <h3><span class="letter" aria-hidden="true">O</span>Operable</h3>
+                        <p>People can use every control. Everything works with a keyboard, focus is visible, and nothing
+                            traps the user.</p>
+                    </article>
+                    <article class="card">
+                        <h3><span class="letter" aria-hidden="true">U</span>Understandable</h3>
+                        <p>People can follow the content. Use clear language, proper labels, and explain how to fix
+                            mistakes.</p>
+                    </article>
+                    <article class="card">
+                        <h3><span class="letter" aria-hidden="true">R</span>Robust</h3>
+                        <p>Content works everywhere. Use correct HTML so every browser and screen reader understands it.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="keys">
+            <div class="wrap">
+                <h2>Keyboard keys: what each key does</h2>
+                <p>Many people cannot use a mouse. They move around a website with the keyboard only. Below is what each
+                    key does. Press any key to try it.</p>
+                <div class="tester" role="group" aria-label="Key tester">
+                    <p>Press any key:</p>
+                    <div class="big" aria-hidden="true"><span class="key" id="kcap">?</span></div>
+                    <p id="ktext" aria-live="polite" style="margin:.5rem auto 0">No key pressed yet.</p>
+                </div>
+                <div id="keylist" role="list"></div>
+                <h3>Flowchart: how a keyboard user moves through a page</h3>
+                <ol class="flow">
+                    <li class="start">Press Tab<small>Start at the top of the page</small></li>
+                    <li>Focus lands on an item<small>Link, button or field</small></li>
+                    <li>See the outline<small>Know where you are</small></li>
+                    <li>Press Enter or Space<small>Use the item</small></li>
+                    <li>Press Tab again<small>Repeat for the next item</small></li>
+                </ol>
+                <h3>Try it yourself (press Tab to move forward)</h3>
+                <div class="card">
+                    <div class="practice"><button class="btn" type="button">Button 1</button><button class="btn"
+                            type="button">Button 2</button><label><input type="checkbox"> Tick me (Space)</label><a
+                            href="#keys">A link (Enter)</a></div>
+                    <p>Focus is currently on: <strong id="focusnow">nothing yet</strong></p>
+                    <p id="pmsg" role="status"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="choose" class="alt">
+            <div class="wrap">
+                <h2>Flowchart: which HTML element should I use?</h2>
+                <p>Choosing the right native element gives you keyboard support and screen reader support for free.
+                    Start at the top and follow the answers.</p>
+                <ol class="dec">
+                    <li>
+                        <div class="q">Does it do something when activated (save, submit, open a menu)?</div><span
+                            class="yes">Yes →</span>
+                        <div class="a">Use <code>&lt;button&gt;</code></div>
+                    </li>
+                    <li>
+                        <div class="q">Does it take the user to another page or section?</div><span class="yes">Yes
+                            →</span>
+                        <div class="a">Use <code>&lt;a href&gt;</code></div>
+                    </li>
+                    <li>
+                        <div class="q">Does the user type or choose something?</div><span class="yes">Yes →</span>
+                        <div class="a">Use <code>&lt;input&gt;</code> with a <code>&lt;label&gt;</code></div>
+                    </li>
+                    <li>
+                        <div class="q">Is it just text or a picture?</div><span class="yes">Yes →</span>
+                        <div class="a">Use <code>&lt;p&gt;</code>, headings, or <code>&lt;img alt&gt;</code></div>
+                    </li>
+                </ol>
+                <p>Only if no native element fits, add ARIA roles and keyboard handling yourself.</p>
+            </div>
+        </section>
+
+        <section id="example">
+            <div class="wrap">
+                <h2>Good vs bad: 3 quick examples</h2>
+                <h3>1. Images</h3>
+                <div class="vs">
+                    <div class="bad"><span class="t">Bad</span>
+                        <p><code>&lt;img src="dog.jpg"&gt;</code><br>A screen reader reads only the file name.</p>
+                    </div>
+                    <div class="ok"><span class="t">Good</span>
+                        <p><code>&lt;img src="dog.jpg" alt="Dog playing in a park"&gt;</code><br>Now the meaning of the
+                            image is clear.</p>
+                    </div>
+                </div>
+                <h3>2. Buttons</h3>
+                <div class="vs">
+                    <div class="bad"><span class="t">Bad</span>
+                        <p><code>&lt;div onclick="save()"&gt;Save&lt;/div&gt;</code><br>A keyboard user cannot reach it.
+                        </p>
+                    </div>
+                    <div class="ok"><span class="t">Good</span>
+                        <p><code>&lt;button&gt;Save&lt;/button&gt;</code><br>Tab, Enter and Space work automatically.
+                        </p>
+                    </div>
+                </div>
+                <h3>3. Colour</h3>
+                <div class="vs">
+                    <div class="bad"><span class="t">Bad</span>
+                        <p style="color:#9aa5a4;background:#fff;padding:.5rem;border-radius:8px">Light grey text is hard
+                            to read.</p>
+                    </div>
+                    <div class="ok"><span class="t">Good</span>
+                        <p style="color:#17302c;background:#fff;padding:.5rem;border-radius:8px">Dark text is easy to
+                            read.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="check" class="alt">
+            <div class="wrap">
+                <h2>Flowchart: how to test your website</h2>
+                <ol class="flow">
+                    <li class="start">Build<small>Use semantic HTML</small></li>
+                    <li>Test keyboard<small>Tab through everything</small></li>
+                    <li>Test contrast<small>4.5:1 for normal text</small></li>
+                    <li>Test screen reader<small>NVDA, VoiceOver or TalkBack</small></li>
+                    <li>Fix problems<small>Then test again</small></li>
+                </ol>
+                <h3>Your website checklist</h3>
+                <p>Tick each task as you finish it.</p>
+                <p id="cmsg" role="status">0 of 6 tasks done</p><progress id="cbar" value="0" max="6"
+                    aria-label="Checklist progress"></progress>
+                <div id="clist"></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <p>AccessEasy is a learning project and has not had a full WCAG audit. Official guide: <a
+                    href="https://www.w3.org/TR/WCAG22/">WCAG 2.2 (W3C)</a>.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
